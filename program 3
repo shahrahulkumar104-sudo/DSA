@@ -1,0 +1,105 @@
+/* PART A - PROGRAM 3
+   Stack of Integers using an Array (MAX = 20)
+   Operations: Push, Pop, Overflow/Underflow demonstration, Display status
+*/
+#include <stdio.h>
+#define MAX 20
+
+int stack[MAX];
+int top = -1;
+
+void push(int x)
+{
+    if (top == MAX - 1)
+    {
+        printf("Stack Overflow! Cannot push %d.\n", x);
+        return;
+    }
+    stack[++top] = x;
+    printf("%d pushed onto the stack.\n", x);
+}
+
+void pop()
+{
+    if (top == -1)
+    {
+        printf("Stack Underflow! The stack is empty.\n");
+        return;
+    }
+    printf("Popped element: %d\n", stack[top--]);
+}
+
+void display()
+{
+    int i;
+    if (top == -1)
+    {
+        printf("Stack is empty.\n");
+        return;
+    }
+    printf("Stack contents (top to bottom):\n");
+    for (i = top; i >= 0; i--)
+        printf(" | %3d |\n", stack[i]);
+    printf(" -------\n");
+    printf("Elements = %d, Free space = %d, top = %d\n", top + 1, MAX - top - 1, top);
+}
+
+void demoOverflowUnderflow()
+{
+    int i;
+    top = -1;
+    printf("Filling the stack with %d elements...\n", MAX);
+    for (i = 1; i <= MAX; i++)
+        stack[++top] = i;
+    printf("Trying to push one more element (Overflow test):\n");
+    push(99);
+    printf("Removing all elements from the stack...\n");
+    while (top != -1)
+        top--;
+    printf("Trying to pop from the empty stack (Underflow test):\n");
+    pop();
+}
+
+int main()
+{
+    int choice, x;
+    do
+    {
+        printf("\n----- STACK OPERATIONS (Array Implementation, MAX = %d) -----\n", MAX);
+        printf("1. Push an Element\n");
+        printf("2. Pop an Element\n");
+        printf("3. Demonstrate Overflow and Underflow\n");
+        printf("4. Display Status of Stack\n");
+        printf("5. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                printf("Enter the element to push: ");
+                scanf("%d", &x);
+                push(x);
+                break;
+            case 2:
+                pop();
+                break;
+            case 3:
+                demoOverflowUnderflow();
+                break;
+            case 4:
+                display();
+                break;
+            case 5:
+                printf("Exiting...\n");
+                break;
+            default:
+                printf("Invalid choice!\n");
+        }
+    } while (choice != 5);
+
+    return 0;
+}
+```[cite: 1, 2]
+
+Would you like a walkthrough of how any function works, or do you need a modified version (such as input validation for `scanf`)?
