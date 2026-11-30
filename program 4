@@ -1,0 +1,113 @@
+/* PART A - PROGRAM 4
+   Simulate a Printer Queue using linear Queue (array implementation)
+   Operations: Add print job, Process(delete) job, Display pending jobs,
+               Display count, Demonstrate overflow/underflow
+*/
+#include <stdio.h>
+#include <string.h>
+#define MAX 5
+
+char queue[MAX][30];
+int front = -1, rear = -1;
+
+void addJob(char job[])
+{
+    if (rear == MAX - 1)
+    {
+        printf("Queue Overflow! Cannot add job \"%s\". Printer queue is full.\n", job);
+        return;
+    }
+    if (front == -1)
+        front = 0;
+    rear++;
+    strcpy(queue[rear], job);
+    printf("Print job \"%s\" added to queue.\n", job);
+}
+
+void processJob()
+{
+    if (front == -1 || front > rear)
+    {
+        printf("Queue Underflow! No print jobs to process.\n");
+        front = rear = -1;
+        return;
+    }
+    printf("Processing (removing) print job: \"%s\"\n", queue[front]);
+    front++;
+    if (front > rear)
+        front = rear = -1;
+}
+
+void displayJobs()
+{
+    int i;
+    if (front == -1 || front > rear)
+    {
+        printf("No pending print jobs.\n");
+        return;
+    }
+    printf("Pending print jobs: ");
+    for (i = front; i <= rear; i++)
+        printf("[%s] ", queue[i]);
+    printf("\n");
+}
+
+void countJobs()
+{
+    if (front == -1 || front > rear)
+        printf("Number of print jobs waiting: 0\n");
+    else
+        printf("Number of print jobs waiting: %d\n", rear - front + 1);
+}
+
+void demoOverflowUnderflow()
+{
+    int i;
+    char job[30];
+    front = rear = -1;
+    printf("Demonstrating Overflow: adding %d jobs to a queue of size %d\n", MAX + 2, MAX);
+    for (i = 1; i <= MAX + 2; i++)
+    {
+        sprintf(job, "Job%d", i);
+        addJob(job);
+    }
+    printf("\nDemonstrating Underflow: processing %d jobs from queue with %d jobs\n",
+           MAX + 2, (front == -1) ? 0 : rear - front + 1);
+    for (i = 1; i <= MAX + 2; i++)
+        processJob();
+}
+
+int main()
+{
+    int choice;
+    char job[30];
+    do
+    {
+        printf("\n----- PRINTER QUEUE SIMULATION -----\n");
+        printf("1. Add a print job to the Printer Queue\n");
+        printf("2. Process (delete) a print job\n");
+        printf("3. Display all pending print jobs\n");
+        printf("4. Display number of print jobs waiting\n");
+        printf("5. Demonstrate Overflow and Underflow\n");
+        printf("6. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                printf("Enter job name: ");
+                scanf("%s", job);
+                addJob(job);
+                break;
+            case 2: processJob(); break;
+            case 3: displayJobs(); break;
+            case 4: countJobs(); break;
+            case 5: demoOverflowUnderflow(); break;
+            case 6: printf("Exiting...\n"); break;
+            default: printf("Invalid choice!\n");
+        }
+    } while (choice != 6);
+    return 0;
+}
+```[cite: 1, 2]
