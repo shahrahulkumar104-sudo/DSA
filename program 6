@@ -1,8 +1,3 @@
-/* PART A - PROGRAM 6
-   Binary Tree created by inserting elements in LEVEL ORDER (as a complete
-   binary tree, filled left to right) using dynamic memory allocation.
-   Operations: createTree, preorder, inorder, postorder (menu driven)
-*/
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -14,7 +9,6 @@ struct Node
 
 struct Node *root = NULL;
 
-/* Queue used only to build the tree in level order */
 struct Node *queueArr[100];
 int qFront = 0, qRear = -1;
 
@@ -71,7 +65,7 @@ void createTree()
         else if (front->right == NULL)
         {
             front->right = newNode;
-            qFront++; /* this node is now full, move to next */
+            qFront++; 
         }
         enqueue(newNode);
     }
@@ -154,6 +148,3 @@ int main()
     } while (choice != 5);
     return 0;
 }
-```[cite: 1, 2, 3]
-
-Would you like to save this to a `.c` file or walk through how the level-order queue logic works?
