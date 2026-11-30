@@ -1,0 +1,155 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct Book
+{
+    int Book_ID;
+    char Title[50];
+    char Author[50];
+    float Price;
+    char Status[15]; 
+};
+
+struct Book *list;
+int n;             
+
+void create()
+{
+    int i;
+    printf("Enter number of books: ");
+    scanf("%d", &n);
+    if (list != NULL)
+        free(list); /* release old records, if any */
+    list = (struct Book *) malloc(n * sizeof(struct Book));
+    if (list == NULL)
+    {
+        printf("Memory allocation failed!\n");
+        exit(0);
+    }
+    for (i = 0; i < n; i++)
+    {
+        printf("\nEnter details of book %d\n", i + 1);
+        printf("Book ID : ");
+        scanf("%d", &list[i].Book_ID);
+        printf("Title   : ");
+        scanf(" %[^\n]", list[i].Title);
+        printf("Author  : ");
+        scanf(" %[^\n]", list[i].Author);
+        printf("Price   : ");
+        scanf("%f", &list[i].Price);
+        strcpy(list[i].Status, "Available");
+    }
+}
+
+void display()
+{
+    int i;
+    if (n == 0)
+    {
+        printf("\nNo book records available. Please add records first.\n");
+        return;
+    }
+    printf("\n%-8s%-32s%-24s%-10s%-10s\n", "ID", "Title", "Author", "Price", "Status");
+    printf("--------------------------------------------------------------------------------\n");
+    for (i = 0; i < n; i++)
+    {
+        printf("%-8d%-32s%-24s%-10.2f%-10s\n", list[i].Book_ID, list[i].Title,
+               list[i].Author, list[i].Price, list[i].Status);
+    }
+}
+
+int findBook(int id) /* returns position of the book, or -1 */
+{
+    int i;
+    for (i = 0; i < n; i++)
+        if (list[i].Book_ID == id)
+            return i;
+    return -1;
+}
+
+void search()
+{
+    int id, pos;
+    printf("Enter Book ID to search: ");
+    scanf("%d", &id);
+    pos = findBook(id);
+    if (pos == -1)
+        printf("Book with ID %d not found.\n", id);
+    else
+    {
+        printf("\nBook Found:\n");
+        printf("ID: %d, Title: %s, Author: %s, Price: %.2f, Status: %s\n",
+               list[pos].Book_ID, list[pos].Title, list[pos].Author,
+               list[pos].Price, list[pos].Status);
+    }
+}
+
+void issueBook()
+{
+    int id, pos;
+    printf("Enter Book ID to issue: ");
+    scanf("%d", &id);
+    pos = findBook(id);
+    if (pos == -1)
+        printf("Book not found.\n");
+    else if (strcmp(list[pos].Status, "Issued") == 0)
+        printf("Book is already issued.\n");
+    else
+    {
+        strcpy(list[pos].Status, "Issued");
+        printf("Book \"%s\" issued successfully.\n", list[pos].Title);
+    }
+}
+
+void returnBook()
+{
+    int id, pos;
+    printf("Enter Book ID to return: ");
+    scanf("%d", &id);
+    pos = findBook(id);
+    if (pos == -1)
+        printf("Book not found.\n");
+    else if (strcmp(list[pos].Status, "Available") == 0)
+        printf("Book was not issued.\n");
+    else
+    {
+        strcpy(list[pos].Status, "Available");
+        printf("Book \"%s\" returned successfully.\n", list[pos].Title);
+    }
+}
+
+int main()
+{
+    int choice;
+    n = 0;
+    list = NULL;
+    do
+    {
+        printf("\n----- LIBRARY MANAGEMENT SYSTEM -----\n");
+        printf("1. Add Book Records\n");
+        printf("2. Display All Book Records\n");
+        printf("3. Search Book by Book ID\n");
+        printf("4. Issue a Book\n");
+        printf("5. Return a Book\n");
+        printf("6. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1: create(); break;
+            case 2: display(); break;
+            case 3: search(); break;
+            case 4: issueBook(); break;
+            case 5: returnBook(); break;
+            case 6: printf("Exiting...\n"); break;
+            default: printf("Invalid choice! Try again.\n");
+        }
+    } while (choice != 6);
+
+    free(list);
+    return 0;
+}
+
+Would you like me to explain how any part of this code works or help you test/modify it?
