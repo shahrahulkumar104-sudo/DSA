@@ -1,14 +1,10 @@
-/* PART A - PROGRAM 5
-   Polynomials using a Singly Circular Linked List (SCLL) with a header node.
-   Operations: Read polynomial, Represent (display), Add POLY1 + POLY2 -> POLYSUM
-*/
 #include <stdio.h>
 #include <stdlib.h>
 
 struct Node
 {
-    int coef;           /* coefficient */
-    int exp;            /* power of x */
+    int coef;        
+    int exp;         
     struct Node *next;
 };
 
@@ -16,12 +12,11 @@ struct Node *createHeader()
 {
     struct Node *h = (struct Node *) malloc(sizeof(struct Node));
     h->coef = 0;
-    h->exp = -1;        /* marks the header node */
-    h->next = h;        /* circular: header points to itself when empty */
+    h->exp = -1;     
+    h->next = h;       
     return h;
 }
 
-/* Insert a term keeping the powers in descending order; like powers are combined */
 void insertTerm(struct Node *h, int c, int e)
 {
     struct Node *prev = h, *cur = h->next, *newNode;
@@ -41,14 +36,12 @@ void insertTerm(struct Node *h, int c, int e)
     newNode->next = cur;
     prev->next = newNode;
 }
-
-/* Append a term at the end of the list (tail points to the last node) */
 struct Node *appendTerm(struct Node *h, struct Node *tail, int c, int e)
 {
     struct Node *newNode = (struct Node *) malloc(sizeof(struct Node));
     newNode->coef = c;
     newNode->exp = e;
-    newNode->next = h;        /* last node points back to the header */
+    newNode->next = h;
     tail->next = newNode;
     return newNode;
 }
@@ -185,4 +178,3 @@ int main()
     } while (choice != 5);
     return 0;
 }
-```[cite: 1, 2, 3]
