@@ -1,8 +1,3 @@
-/* PART A - PROGRAM 4
-   Simulate a Printer Queue using linear Queue (array implementation)
-   Operations: Add print job, Process(delete) job, Display pending jobs,
-               Display count, Demonstrate overflow/underflow
-*/
 #include <stdio.h>
 #include <string.h>
 #define MAX 5
@@ -110,4 +105,3 @@ int main()
     } while (choice != 6);
     return 0;
 }
-```[cite: 1, 2]
