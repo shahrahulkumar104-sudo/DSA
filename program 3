@@ -1,7 +1,4 @@
-/* PART A - PROGRAM 3
-   Stack of Integers using an Array (MAX = 20)
-   Operations: Push, Pop, Overflow/Underflow demonstration, Display status
-*/
+
 #include <stdio.h>
 #define MAX 20
 
@@ -100,6 +97,3 @@ int main()
 
     return 0;
 }
-```[cite: 1, 2]
-
-Would you like a walkthrough of how any function works, or do you need a modified version (such as input validation for `scanf`)?
