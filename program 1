@@ -20,7 +20,7 @@ void create()
     printf("Enter number of books: ");
     scanf("%d", &n);
     if (list != NULL)
-        free(list); /* release old records, if any */
+        free(list); 
     list = (struct Book *) malloc(n * sizeof(struct Book));
     if (list == NULL)
     {
@@ -59,7 +59,7 @@ void display()
     }
 }
 
-int findBook(int id) /* returns position of the book, or -1 */
+int findBook(int id) 
 {
     int i;
     for (i = 0; i < n; i++)
@@ -151,5 +151,3 @@ int main()
     free(list);
     return 0;
 }
-
-Would you like me to explain how any part of this code works or help you test/modify it?
