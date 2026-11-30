@@ -6,8 +6,6 @@ struct Term
     int row, col, val;
 };
 
-/* Index 0 is the header tuple: row = no. of rows, col = no. of columns,
-   val = number of non-zero elements. Terms are kept in row-major order. */
 struct Term A[MAX], B[MAX], C[2 * MAX], T[MAX];
 int hasA = 0, hasB = 0;
 
@@ -72,10 +70,10 @@ int add(struct Term a[], struct Term b[], struct Term c[])
 {
     int i = 1, j = 1, k = 0, pa, pb, sum;
     if (a[0].row != b[0].row || a[0].col != b[0].col)
-        return 0; /* orders differ */
+        return 0;
     while (i <= a[0].val && j <= b[0].val)
     {
-        pa = a[i].row * a[0].col + a[i].col; /* position in row-major order */
+        pa = a[i].row * a[0].col + a[i].col;
         pb = b[j].row * b[0].col + b[j].col;
         if (pa < pb)
             c[++k] = a[i++];
@@ -104,7 +102,7 @@ void transpose(struct Term a[], struct Term t[])
     t[0].row = a[0].col;
     t[0].col = a[0].row;
     t[0].val = a[0].val;
-    for (col = 0; col < a[0].col; col++) /* column by column keeps row-major order */
+    for (col = 0; col < a[0].col; col++)
         for (i = 1; i <= a[0].val; i++)
             if (a[i].col == col)
             {
@@ -161,6 +159,3 @@ int main()
     } while (choice != 6);
     return 0;
 }
-```[cite: 1, 2, 3]
-
-*(Note: In `case 5` of `switch (choice)`, declaring `int which;` inside a `{ ... }` block keeps strict C89/C90 compilers happy.)*
